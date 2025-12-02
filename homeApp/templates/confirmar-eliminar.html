@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<div class="content has-text-centered">
+<h1 class="title">¿Eliminar artículo?</h1>
+<p>¿Estás seguro de que deseas eliminar <strong>{{ articulo.titulo }}</strong>?</p>
+
+<form method="post" >
+  {% csrf_token %}
+  <div class="is-text-centered">
+    <figure class="image is-128x128 is-text-centered" >
+      <img src="https://cdn3d.iconscout.com/3d/premium/thumb/male-designer-working-on-ui-design-3d-icon-png-download-8601833.png" />
+    </figure>
+  </div>
+  
+  <button class="button is-link" type="submit">Eliminar</button>
+  <a class="button" href="{% url 'lista-articulos' %}">Cancelar</a>
+  </div>
+</form>
+
+
+
+{% endblock %}

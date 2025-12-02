@@ -1,0 +1,67 @@
+<!-- templates/home.html -->
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+  <div class="columns has-text-centered">
+    <div class="column">
+         <section class="section is-medium">
+            <h1 class="title">🧪 Sandbox de Desarrollo: Algoritmos + Python + Django + Bulma</h1>
+            <h2 class="subtitle">Este entorno experimental refleja mi evolución como desarrollador integral, combinando lógica algorítmica, diseño web moderno y arquitectura backend robusta. Aquí documento y pruebo soluciones que integran:</h2>
+            <button class="button is-link" > <a href="{% url 'lista-articulos' %}"></a> Vamos!</button>
+        </section> 
+        </div>
+        <div class="column">
+          <figure class="image has-is-1200x400">
+            <img src="https://cdn3d.iconscout.com/3d/premium/thumb/desenvolvedor-fazendo-desenvolvimento-de-site-3d-icon-png-download-6648977.png" />
+          </figure>
+          
+        </div>
+</div>
+        
+   <div class="title has-text-centered"><strong> Explorando algoritmos, diseño web y backend con Python, Django y Bulma</strong>
+  <img src="https://cdn3d.iconscout.com/3d/premium/thumb/desarrollador-haciendo-desarrollo-de-sitios-web-3d-icon-png-download-6648976.png" alt="">
+  </div>
+     
+  <div class="column">
+    <div class="">
+    <div class="card-content has-text-centered"> <h1 class="subtitle"><b> 🛠️ Django como motor backend:</b></h1>
+            <p>Desarrollo de vistas modernas y funcionales, <br> conectando lógica de negocio con interfaces limpias. Uso de CBVs y FBVs para explorar patrones de diseño escalables.</p></div>
+  </div>
+  </div>
+
+  <div class="columns">
+    <div class="column">
+    <div class="c1">
+    <div class="card-content has-text-centered">
+    <h1 class="subtitle"> <b> 🧠 Algoritmos en Python:</b></h1>
+            <p>Implementaciones claras y eficientes para resolver problemas computacionales, desde estructuras de datos hasta lógica condicional y recursiva. Cada script está pensado para ser reutilizable y comprensible.</p></div>
+  </div>   
+  </div>      
+
+  <div class="column">
+      <div class="c2">            
+      <div class="card-content has-text-centered">
+        <h1 class="subtitle"><b> 🎨 Django como motor backend:</b></h1>
+        <p>Aplicación de estilos minimalistas y adaptativos que mejoran la experiencia del usuario sin sacrificar rendimiento. La integración con Django permite una separación clara entre lógica y presentación.</p></div>
+      </div>
+      </div>
+</div>
+
+<style>
+.c1 {
+  border-left: 2px solid #1e3974;
+  padding-left: 15px;
+  background-image: linear-gradient(to right, #eaecff, #ffedfe, #feffef);
+}
+.c2 {
+  border-left: 2px solid #1e3974;
+  padding-left: 15px;
+  background-image: linear-gradient(to right,  #feffef, #ffedfe, #eaecff );
+
+
+}
+</style>
+
+{% endblock %}  

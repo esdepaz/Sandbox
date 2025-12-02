@@ -1,0 +1,25 @@
+<!-- templates/home.html -->
+{% extends "base.html" %}
+
+{% block title %}Articulos{% endblock %}
+
+{% block content %}
+ 
+  <div class="columns">
+        <div class="column has-text-centered">
+          <section class="section is-medium">
+            <h1 class="title">🧰 Artículos necesarios para tu proyecto con Django + Bulma</h1>
+            <h2 class="subtitle">En este espacio encontrarás los 🧩 artículos esenciales para construir tu proyecto utilizando Django 🐍 y Bulma 🎨. ¡Todo lo que necesitas para comenzar con estilo y funcionalidad!</h2>
+          <button class="button is-link" >
+            <a class="button is-link" href="{% url 'crear-articulo' %}">Crear articulo</a>
+          </button>
+          </section>
+        </div>
+        <div class="column">
+          <figure class="image ">
+            <img src="https://cdn3d.iconscout.com/3d/premium/thumb/developer-team-working-together-10631932-8601836.png" />
+          </figure>
+        </div>
+  </div>
+  </div>
+{% endblock %}

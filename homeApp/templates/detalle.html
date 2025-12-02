@@ -1,0 +1,38 @@
+
+{% block content %}
+
+<div class="card">
+  <div class="card-content">
+      <div class="card-image">
+        <div class="content"> 
+      <h1 class="title">{{ articulo.titulo }}</h1>
+        <p><strong>Categoria:</strong> {{ articulo.autor }}
+        <lu>
+         <a href="{% url 'editar-articulo' articulo.id %}" class="has-text-rigth">Editar</a> |
+        <a href="{% url 'eliminar-articulo' articulo.id %}">Eliminar</a>
+        </lu>
+        </p>
+        <p class="article-content">{{ articulo.contenido|linebreaks }} </p>
+        {% if articulo.imagen %}
+          <figure class="image is-3by1">
+            <img src="{{ articulo.imagen.url }}" alt="Imagen del artículo">
+          </figure>
+        {% endif %}
+       
+       
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+<style>
+  .article-content p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+.article-content li {
+  margin-bottom: 0.5rem;
+}
+</style>
+{% endblock %}

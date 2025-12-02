@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="content">
+  <h1 class="title">D O C U M E N T A C I O N</h1>
+  <a class="button is-link" href="{% url 'crear-articulo' %}">Nuevo artículo</a>
+</div>
+
+<div class="columns">
+  <div class="column is-one-quarter">
+    <aside class="menu">
+      <p class="menu-label">Documentacion</p>
+      <ul class="menu-list">
+        {% for articulo in articulos %}
+          <li><a href="{% url 'ver-articulo' articulo.id %}" class="articulo-link" data-id="{{ articulo.id }}">{{ articulo.titulo }}</a></li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+  <div class="column" id="articulo-contenido">
+    <p class="has-text-grey">Selecciona un artículo para verlo aquí.</p>
+    <img src="https://cdn3d.iconscout.com/3d/premium/thumb/male-developer-3d-icon-png-download-8601837.png" alt="">
+  </div>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const links = document.querySelectorAll('.articulo-link');
+  const contenido = document.getElementById('articulo-contenido');
+
+  links.forEach(link => {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      const articuloId = this.dataset.id;
+
+      fetch(`${articuloId}`)
+        .then(response => {
+          if (!response.ok) throw new Error('Error al cargar');
+          return response.text();
+        })
+        .then(html => {
+          contenido.innerHTML = html;
+        })
+        .catch(error => {
+          contenido.innerHTML = '<p class="has-text-danger">Error al cargar el artículo.</p>';
+        });
+    });
+  });
+});
+</script>
+{% endblock %}
